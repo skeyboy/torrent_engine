@@ -1,0 +1,36 @@
+import 'package:torrent_engine/torrent_engine.dart';
+
+enum TorrentAddedResponse { added, duplicated }
+
+class TorrentAddError extends Error {}
+
+/// BitTorrent engine abstraction.
+abstract class Engine {
+  // Initialise the engine
+  Future init();
+
+  // Dispose the engine
+  Future dispose();
+
+  // Add a torrent
+  Future<TorrentAddedResponse> addTorrent(
+    String? filename,
+    String? metainfo,
+    String? downloadDir,
+  );
+
+  // Fetch all torrents
+  Future<List<Torrent>> fetchTorrents();
+
+  Future<Torrent> fetchTorrent(int id);
+
+  // Fetch session information (e.g. default download directory)
+  Future<Session> fetchSession();
+
+  // Reset torrents engine settings
+  Future resetSettings();
+
+  Future setTorrentsLocation(
+    TorrentSetLocationArguments torrentSetLocationArguments,
+  );
+}
